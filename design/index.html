@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adan Yan · Designer gráfico</title>
+<meta property="og:title" content="Adan Yan · Designer gráfico">
+<meta property="og:description" content="Campanhas, identidade visual, social media e materiais digitais e impressos.">
+<meta property="og:image" content="https://adanyans.github.io/design/thumb.jpg">
+<meta property="og:url" content="https://adanyans.github.io/design/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Portfólio de Adan Yan, designer gráfico: campanhas, identidade visual, social media e materiais digitais e impressos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e alegre, um designer que trabalha com marca e varejo
+   IDEA: um catálogo de marcas: cada projeto é uma faixa inteira pintada na cor da própria marca
+   PICTURE: capa com nome gigante e um mosaico de cores que já é o índice; mosaicos de peças em cada faixa
+   COLOUR and TYPE: branco e tinta #111; cada faixa na cor do cliente (azul Farma Conde, verde, dourado Lazy, roxo UNITAU, preto, laranja café); Unbounded nos títulos, Inter Tight no texto
+   LAYOUT: capa, índice em blocos, faixas de projeto (texto à esquerda, mosaico à direita), trajetória em linhas, contato gigante */
+:root{color-scheme:light;--tinta:#111;--branco:#fbfaf7;--fraco:#6b6b6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--branco);color:var(--tinta);font:17px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:'Unbounded',sans-serif;margin:0;letter-spacing:-.03em;line-height:.95}
+em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+:focus-visible{outline:3px solid #2146c7;outline-offset:3px}
+
+/* topo */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px max(4vw,18px);mix-blend-mode:difference;color:#fff}
+.nav b{font:900 18px 'Unbounded',sans-serif;letter-spacing:-.02em}
+.nav div{display:flex;gap:22px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px}
+
+/* capa */
+.capa{min-height:100vh;display:grid;grid-template-rows:1fr auto;padding:90px max(4vw,18px) 30px}
+.capa h1{font-size:clamp(64px,15vw,230px);font-weight:900;align-self:end;line-height:.84}
+.capa h1 span{display:block}
+.capa h1 .o{color:#2146c7}
+.capa .sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end;margin-top:26px;border-top:2px solid var(--tinta);padding-top:16px}
+.capa .sub p{margin:0;max-width:560px;font-size:clamp(18px,1.8vw,22px);line-height:1.4}
+.capa .sub .tag{font:700 14px 'Unbounded',sans-serif;background:#ffd23f;padding:9px 14px;border-radius:999px;white-space:nowrap}
+
+/* índice em blocos */
+.indice{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.indice a{position:relative;aspect-ratio:1/1.15;background:var(--c);color:var(--t,#fff);text-decoration:none;padding:16px;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;overflow:hidden}
+.indice a img{position:absolute;inset:auto -10% -18% auto;width:78%;transform:rotate(-6deg);border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.3);transition:transform .35s}
+.indice a:hover img{transform:rotate(0) translateY(-10px)}
+.indice b{font:700 clamp(15px,1.4vw,20px)/1.05 'Unbounded',sans-serif;position:relative;z-index:1}
+.indice span{font-size:13px;font-weight:600;position:relative;z-index:1;opacity:.85}
+
+/* faixa de projeto */
+.proj{background:var(--c);color:var(--t,#fff);padding:clamp(60px,8vw,120px) max(4vw,18px)}
+.proj .grade{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,4vw,64px);max-width:1400px;margin:0 auto;align-items:start}
+.proj .info{position:sticky;top:80px}
+.proj .num{font:700 15px 'Unbounded',sans-serif;opacity:.8}
+.proj h2{font-size:clamp(30px,3.5vw,56px);font-weight:900;margin:12px 0 18px;overflow-wrap:break-word;hyphens:auto}
+.proj .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.proj .meta span{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--p,rgba(255,255,255,.18));color:var(--pt,inherit)}
+.proj .desc{font-size:18px;line-height:1.5;margin:0 0 18px;max-width:520px}
+.proj ul{margin:0;padding:0;list-style:none;border-top:1px solid currentColor;max-width:520px}
+.proj li{padding:10px 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:15.5px}
+.proj li b{display:block;font:700 12px 'Unbounded',sans-serif;opacity:.75;margin-bottom:2px;text-transform:lowercase}
+.mosaico{columns:3 220px;column-gap:14px}
+.mosaico.dois{columns:2 260px}
+.mosaico figure{margin:0 0 14px;break-inside:avoid;position:relative;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.12)}
+.mosaico figure.cheio{column-span:all}
+.mosaico img{width:100%;display:block}
+.mosaico figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;background:rgba(17,17,17,.78);color:#fff;padding:4px 10px;border-radius:999px;opacity:0;transform:translateY(6px);transition:.25s}
+.mosaico figure:hover figcaption,.mosaico figure:focus-within figcaption{opacity:1;transform:none}
+
+/* trajetória */
+.traj{padding:clamp(70px,9vw,130px) max(4vw,18px);max-width:1400px;margin:0 auto}
+.traj h2{font-size:clamp(40px,6vw,92px);font-weight:900;margin-bottom:34px}
+.linha{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:22px 0;border-top:2px solid var(--tinta);align-items:baseline}
+.linha:last-child{border-bottom:2px solid var(--tinta)}
+.linha .ano{font:900 clamp(26px,3vw,40px) 'Unbounded',sans-serif;color:var(--c)}
+.linha h3{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em}
+.linha h3 small{display:block;font:500 14px 'Inter Tight',sans-serif;color:var(--fraco);margin-top:6px;letter-spacing:0}
+.linha p{margin:0;color:#333}
+.sobre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:60px}
+.sobre div{background:var(--c);color:var(--t,#fff);border-radius:16px;padding:24px}
+.sobre h3{font-size:18px;margin-bottom:10px}
+.sobre p{margin:0;font-size:16px}
+
+/* contato */
+.fim{background:var(--tinta);color:#fff;padding:clamp(80px,10vw,150px) max(4vw,18px);text-align:center}
+.fim p{margin:0 0 10px;font-size:20px}
+.fim h2{font-size:clamp(46px,9vw,140px);font-weight:900}
+.fim h2 em{color:#ffd23f}
+.fim a.mail{display:inline-block;margin-top:34px;font:700 clamp(18px,2.6vw,30px) 'Unbounded',sans-serif;color:var(--tinta);background:#ffd23f;padding:16px 26px;border-radius:999px;text-decoration:none;word-break:break-all}
+.fim .links{margin-top:24px;display:flex;gap:22px;justify-content:center;font-weight:600}
+
+@media(max-width:1000px){.indice{grid-template-columns:repeat(4,minmax(0,1fr))}.proj .grade{grid-template-columns:minmax(0,1fr)}.proj .info{position:static}.sobre{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.indice{grid-template-columns:repeat(2,minmax(0,1fr))}.linha{grid-template-columns:minmax(0,1fr);gap:6px}.nav div{gap:14px}.nav a{font-size:14px}.mosaico{columns:2 140px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><b>AY</b><div><a href="#trabalhos">trabalhos</a><a href="#trajetoria">sobre</a><a href="#contato">contato</a></div></nav>
+
+<header class="capa">
+  <h1><span>Adan</span><span class="o">Yan</span></h1>
+  <div class="sub">
+    <p>Designer gráfico formado pela UNITAU, com mais de 4 anos em agências e equipes de marketing. Crio <em>campanhas, identidades visuais e social media</em> que comunicam, vendem e têm personalidade.</p>
+    <span class="tag">aberto a vagas · 2026</span>
+  </div>
+</header>
+
+<nav class="indice" id="trabalhos" aria-label="Projetos">
+  <a href="#farma" style="--c:#1f4fd8"><b>Farma Conde</b><span>campanhas · varejo</span><img src="img/fc01.webp" alt=""></a>
+  <a href="#brilho" style="--c:#d9c2a3;--t:#111"><b>Brilho do Sol</b><span>e-mail · moda</span><img src="img/bs1.webp" alt=""></a>
+  <a href="#social" style="--c:#0e8a5c"><b>Social media</b><span>vários clientes</span><img src="img/sm03.webp" alt=""></a>
+  <a href="#lazy" style="--c:#e3b55c;--t:#111"><b>Lazy Cosméticos</b><span>identidade visual</span><img src="img/lazy1.webp" alt=""></a>
+  <a href="#unitau" style="--c:#2b1670"><b>Feira UNITAU</b><span>identidade de evento</span><img src="img/unitau.webp" alt=""></a>
+  <a href="#email" style="--c:#111"><b>E-mail marketing</b><span>campanhas</span><img src="img/mail2.webp" alt=""></a>
+  <a href="#cafe" style="--c:#f2892a;--t:#111"><b>Infográfico</b><span>design da informação</span><img src="img/cafe1.webp" alt=""></a>
+</nav>
+
+<!-- ===== FARMA CONDE ===== -->
+<section class="proj" id="farma" style="--c:#1f4fd8;--p:#ff6a13;--pt:#fff">
+  <div class="grade">
+    <div class="info">
+      <div class="num">01 · dez/2025 – mar/2026</div>
+      <h2>Farma Conde</h2>
+      <div class="meta"><span>Campanhas</span><span>Social media</span><span>Varejo</span><span>Impresso</span></div>
+      <p class="desc">Campanhas sazonais de uma rede de farmácias, do feed ao site e ao encarte: Festival Solar, Carnaval, Festival da Beleza e as ações do dia a dia. O desafio é equilibrar produto, preço e emoção dentro da identidade azul e laranja da marca, peça após peça.</p>
+      <ul>
+        <li><b>cargo</b>Designer gráfico pleno, contrato temporário no Grupo Conde</li>
+        <li><b>o que eu fazia</b>Peças digitais e impressas pra comunicação interna e externa e desdobramento das campanhas em feed, stories, banners de site e encartes</li>
+        <li><b>o desafio</b>Muitos produtos e preços por peça sem perder a leitura, e a marca reconhecível em dezenas de peças por campanha</li>
+      </ul>
+    </div>
+    <div class="mosaico">
+      <figure><img src="img/fc01.webp" alt="Post do Festival Solar com protetores solares e preços"><figcaption>Festival Solar</figcaption></figure>
+      <figure><img src="img/fc02.webp" alt="Post de carnaval com criança e protetor solar infantil"><figcaption>Carnaval com crianças</figcaption></figure>
+      <figure><img src="img/fc04.webp" alt="Post de skincare com mulher passando sérum no espelho"><figcaption>Skincare não é vaidade</figcaption></figure>
+      <figure><img src="img/fc03.webp" alt="Post em formato de caderno com checklist de carnaval"><figcaption>Checklist de carnaval</figcaption></figure>
+      <figure><img src="img/fc08.webp" alt="Post do Festival da Beleza com mulher sorrindo"><figcaption>Festival da Beleza</figcaption></figure>
+      <figure><img src="img/fc09.webp" alt="Post de carnaval com mulher segurando protetor solar"><figcaption>Carnaval pede folia</figcaption></figure>
+      <figure><img src="img/fc14.webp" alt="Post de repelente infantil com tipografia colorida"><figcaption>Quando a brincadeira é livre</figcaption></figure>
+      <figure><img src="img/fc17.webp" alt="Post com criança fazendo bolhas de sabão"><figcaption>Família cuida de família</figcaption></figure>
+      <figure><img src="img/fc10.webp" alt="Post de ofertas de antiácidos em fundo laranja"><figcaption>Ofertas</figcaption></figure>
+      <figure><img src="img/fc19.webp" alt="Post de loções hidratantes sobre círculo laranja"><figcaption>Produto e preço</figcaption></figure>
+      <figure><img src="img/fc20.webp" alt="Post com a fachada laranja de uma loja Farma Conde"><figcaption>A loja</figcaption></figure>
+      <figure><img src="img/fc25.webp" alt="Encarte do Festival Solar com grade de produtos"><figcaption>Encarte</figcaption></figure>
+      <figure class="cheio"><img src="img/fc21.webp" alt="Banner do programa Farma Conde Mais"><figcaption>Banner do site</figcaption></figure>
+      <figure class="cheio"><img src="img/fc23.webp" alt="Banner da Quarta dos Aposentados"><figcaption>Banner · Quarta dos Aposentados</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BRILHO DO SOL ===== -->
+<section class="proj" id="brilho" style="--c:#d9c2a3;--t:#111;--p:#e8742a;--pt:#fff">
+  <div class="grade">
+    <div class="info">
+      <div class="num">02 · moda e e-commerce</div>
+      <h2>Brilho do Sol</h2>
+      <div class="meta"><span>E-mail marketing</span><span>Campanhas</span><span>Moda</span></div>
+      <p class="desc">Banners de e-mail para uma marca de moda praia e fitness: Semana do Consumidor, cashback bonificado e o lançamento de verão. Cada peça tem uma ação clara, como montar looks ou aproveitar o cashback, com a tipografia fina do logo conversando com chamadas mais pesadas.</p>
+      <ul>
+        <li><b>campanhas</b>Semana do Consumidor, Cashback Bonificado e Verão</li>
+        <li><b>o desafio</b>Variar o clima de cada peça (estúdio, externa, flat lay, polaroid) sem perder a assinatura da marca</li>
+      </ul>
+    </div>
+    <div class="mosaico dois">
+      <figure class="cheio"><img src="img/bs1.webp" alt="Banner de verão da Brilho do Sol com biquíni estampado em flat lay e a palavra Verão em destaque"><figcaption>Seu look completo de verão</figcaption></figure>
+      <figure class="cheio"><img src="img/bs2.webp" alt="Banner laranja da Semana do Consumidor com duas fotos em estilo polaroid"><figcaption>Semana do Consumidor</figcaption></figure>
+      <figure><img src="img/bs3.webp" alt="Banner bege de cashback com modelo de conjunto preto"><figcaption>Ainda está valendo</figcaption></figure>
+      <figure><img src="img/bs4.webp" alt="Banner escuro de cashback com duas modelos em área externa"><figcaption>Ainda não aproveitou o cashback?</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL MEDIA ===== -->
+<section class="proj" id="social" style="--c:#0e8a5c;--p:#ffd23f;--pt:#111">
+  <div class="grade">
+    <div class="info">
+      <div class="num">03 · 2022 – 2025</div>
+      <h2>Social media pra marcas</h2>
+      <div class="meta"><span>Social media</span><span>Agência</span><span>Vários segmentos</span></div>
+      <p class="desc">Conteúdo de redes sociais pra clientes de segmentos bem diferentes: cooperativa de crédito, nutrição da mulher e gestante, obstetrícia, concessionárias e uma empresa de fretamento. Cada marca com o seu tom, atendidas em paralelo.</p>
+      <ul>
+        <li><b>onde</b>Violeta Digital, Agência Hanne e EL Consultoria</li>
+        <li><b>o que eu fazia</b>Planejamento visual do feed, posts, carrosséis e stories, mantendo a padronização de cada marca</li>
+      </ul>
+    </div>
+    <div class="mosaico dois">
+      <figure class="cheio"><img src="img/sm03.webp" alt="Grade de posts de uma cooperativa de crédito"><figcaption>Cooperativa de crédito</figcaption></figure>
+      <figure><img src="img/sm04.webp" alt="Grade de posts de nutrição da mulher e gestante"><figcaption>Nutrição da mulher e gestante</figcaption></figure>
+      <figure><img src="img/sm06.webp" alt="Grade de posts de obstetrícia em verde-escuro"><figcaption>Obstetrícia</figcaption></figure>
+      <figure><img src="img/sm05.webp" alt="Grade de posts de nutrição para mulheres e gestantes em tons claros"><figcaption>Nutrição da mulher e gestante</figcaption></figure>
+      <figure><img src="img/sm07.webp" alt="Grade de posts de concessionárias"><figcaption>Concessionárias</figcaption></figure>
+      <figure class="cheio" style="max-width:620px"><img src="img/soc_full.webp" alt="Apresentação de social media para uma empresa de fretamento, com mockups de celular e grade de posts"><figcaption>Fretamento e datas</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LAZY ===== -->
+<section class="proj" id="lazy" style="--c:#e3b55c;--t:#111;--p:#2b63c9;--pt:#fff">
+  <div class="grade">
+    <div class="info">
+      <div class="num">04 · 2022</div>
+      <h2>Lazy Cosméticos</h2>
+      <div class="meta"><span>Identidade visual</span><span>Beleza</span><span>Estudo de marca</span></div>
+      <p class="desc">Identidade para uma marca de cosméticos artesanais, criada a partir de um briefing de estudo do Tifólio. Logotipo com serifa expressiva, um mascote de bicho-preguiça que traduz o nome, paleta dourada e azul e aplicações em embalagem.</p>
+      <ul>
+        <li><b>entregas</b>Logotipo, mascote, paleta de cores e aplicações em embalagem</li>
+      </ul>
+    </div>
+    <div class="mosaico dois">
+      <figure class="cheio" style="max-width:620px"><img src="img/lazy_full.webp" alt="Apresentação completa da identidade Lazy Cosméticos: logotipo, paleta, mascote, texto sobre a marca e aplicações em embalagem"><figcaption>Apresentação da identidade</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== UNITAU ===== -->
+<section class="proj" id="unitau" style="--c:#2b1670;--p:#ff2bd6;--pt:#fff">
+  <div class="grade">
+    <div class="info">
+      <div class="num">05 · 2021</div>
+      <h2>Feira de Profissões UNITAU</h2>
+      <div class="meta"><span>Identidade de evento</span><span>Educação</span><span>Digital</span></div>
+      <p class="desc">Identidade da 2ª Feira de Profissões online da Universidade de Taubaté. Com o mote "Dê um play no seu futuro", a peça usa a linguagem dos games, com neon e um menu de seleção, pra falar com quem está escolhendo a carreira.</p>
+      <ul>
+        <li><b>conceito</b>As áreas do conhecimento aparecem como opções num menu de seleção, em neon roxo e ciano</li>
+      </ul>
+    </div>
+    <div class="mosaico dois">
+      <figure class="cheio" style="max-width:620px"><img src="img/unitau.webp" alt="Peça da Feira de Profissões UNITAU com o título Dê um play no seu futuro"><figcaption>Save the date</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== E-MAIL ===== -->
+<section class="proj" id="email" style="--c:#111;--p:#e8352b;--pt:#fff">
+  <div class="grade">
+    <div class="info">
+      <div class="num">06 · 2022</div>
+      <h2>E-mail marketing</h2>
+      <div class="meta"><span>E-mail marketing</span><span>Serviços</span></div>
+      <p class="desc">Campanhas de e-mail pra uma empresa de fretamento de ônibus: institucional, ofertas relâmpago e serviços para empresas. Peças pensadas pra leitura rápida, com chamada forte no topo.</p>
+    </div>
+    <div class="mosaico dois">
+      <figure class="cheio" style="max-width:620px"><img src="img/mail_full.webp" alt="Apresentação completa das campanhas de e-mail marketing de uma empresa de fretamento"><figcaption>Campanhas de e-mail</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAFÉ ===== -->
+<section class="proj" id="cafe" style="--c:#f2892a;--t:#111;--p:#111;--pt:#fff">
+  <div class="grade">
+    <div class="info">
+      <div class="num">07 · 2022</div>
+      <h2>Efeitos do café no organismo</h2>
+      <div class="meta"><span>Infografia</span><span>Editorial</span><span>Acadêmico</span></div>
+      <p class="desc">Redesign de um infográfico sobre o efeito do café em cada parte do corpo, feito pra disciplina de Design da Informação na UNITAU. A versão original era um bloco de texto; a nova organiza a informação em torno do corpo, com ilustração e textura de grãos.</p>
+    </div>
+    <div class="mosaico dois">
+      <figure class="cheio" style="max-width:620px"><img src="img/cafe_full.webp" alt="Infográfico redesenhado sobre os efeitos do café no organismo, com o original e a explicação no rodapé"><figcaption>Infográfico completo</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRAJETÓRIA ===== -->
+<section class="traj" id="trajetoria">
+  <h2>Trajetória</h2>
+  <div class="linha" style="--c:#1f4fd8"><div class="ano">25–26</div><h3>Grupo Conde<small>Farma Conde · designer gráfico pleno</small></h3><p>Materiais pra comunicação interna e externa, peças digitais e impressas e apoio às campanhas de marketing.</p></div>
+  <div class="linha" style="--c:#0e8a5c"><div class="ano">23–25</div><h3>Violeta Digital<small>designer gráfico</small></h3><p>Campanhas digitais, identidades visuais, social media e materiais institucionais, garantindo a padronização de cada marca atendida.</p></div>
+  <div class="linha" style="--c:#e8352b"><div class="ano">24–25</div><h3>Agência Hanne<small>designer gráfico</small></h3><p>Campanhas publicitárias digitais, social media, banners e identidades visuais pra vários clientes ao mesmo tempo.</p></div>
+  <div class="linha" style="--c:#f2892a"><div class="ano">22–23</div><h3>EL Consultoria<small>designer gráfico</small></h3><p>Material online e offline: banners, outdoors, fachadas, embalagens, social media e projetos de branding.</p></div>
+  <div class="sobre">
+    <div style="--c:#2146c7"><h3>Formação</h3><p>Tecnólogo em Design Gráfico pela UNITAU (2022). Pós-graduação em Animação e Cenários Digitais na Belas Artes de São Paulo, em curso.</p></div>
+    <div style="--c:#ffd23f;--t:#111"><h3>Ferramentas</h3><p>Photoshop, Illustrator, InDesign, Premiere, After Effects e Figma, além de IA pra pesquisa visual e desenvolvimento de conceitos.</p></div>
+    <div style="--c:#e8352b"><h3>O que eu faço</h3><p>Branding e identidade visual, campanhas, social media, design editorial, diagramação, direção de arte e tratamento de imagem.</p></div>
+  </div>
+</section>
+
+<section class="fim" id="contato">
+  <p>tem um projeto ou uma vaga?</p>
+  <h2>bora <em>criar</em> junto</h2>
+  <a class="mail" href="mailto:adanyan1906@gmail.com">adanyan1906@gmail.com</a>
+  <div class="links"><a href="https://www.behance.net/adanyan19">Behance</a><a href="https://www.linkedin.com/in/adanyan">LinkedIn</a></div>
+</section>
+</body>
+</html>
