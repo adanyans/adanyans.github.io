@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adan (STX) · Game Designer</title>
+<meta name="description" content="Portfólio de game design de Adan (STX): progressão, combate, extração e playtest.">
+<meta property="og:title" content="Adan (STX) · Game Designer">
+<meta property="og:description" content="Sistemas de progressão, combate e economia, documentados e testados com jogadores.">
+<meta property="og:image" content="https://adanyans.github.io/thumb.jpg">
+<meta property="og:url" content="https://adanyans.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700;800&family=Instrument+Serif:ital@1&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pessoal, brincalhão e seguro; um designer que gosta de imperfeição e mostra processo
+   IDEA: um zine dos anos 90 impresso com registro desalinhado: papel desbotado, tinta chapada, adesivos e etiquetas de fita
+   PICTURE: manchete gigante com desenhos próprios entre parênteses (dado, controle, coração de pixel); galerias de cartões com sombra dura
+   COLOUR and TYPE: papel #ece5d3, tinta #15130f, vermelho #d42a2f, esmeralda #0e8a5c, cobalto #2146c7; Archivo Black na manchete, Archivo no texto, VT323 nas etiquetas, Instrument Serif itálico nos destaques
+   LAYOUT: menu nos cantos, manchete, bio, faixa, projetos (cliente + título enorme + galeria + caso completo), sobre, contato */
+:root{color-scheme:light;--papel:#ece5d3;--papel2:#e3dac4;--tinta:#15130f;--fraco:#5f574a;--ver:#d42a2f;--esm:#0e8a5c;--cob:#2146c7;--linha:rgba(21,19,15,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 'Archivo',system-ui,sans-serif;overflow-x:clip}
+body::before{content:'';position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+.v{color:var(--ver)}.e{color:var(--esm)}.c{color:var(--cob)}
+em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.14em}
+.px{font-family:'VT323',monospace;font-size:20px;letter-spacing:.02em}
+
+/* cantos */
+.canto{position:fixed;z-index:40;font:800 19px/1 'Archivo',sans-serif;text-decoration:none;padding:10px}
+.canto:focus-visible,.bt:focus-visible,summary:focus-visible,.ctrl button:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+.c1{top:16px;left:18px}.c2{top:18px;right:20px}.c3{bottom:16px;left:20px}.c4{bottom:16px;right:20px;color:var(--ver)}
+.marca{font:400 22px 'Archivo Black',sans-serif;background:var(--tinta);color:var(--papel);padding:8px 12px;transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ver)}
+
+/* manchete */
+.capa{min-height:100vh;display:grid;place-items:center;text-align:center;padding:110px 18px 100px;position:relative}
+.capa h1{font:400 clamp(46px,9vw,132px)/.96 'Archivo Black',Impact,sans-serif;margin:0;letter-spacing:-.03em;text-transform:lowercase}
+.reg{text-shadow:.045em .03em 0 rgba(33,70,199,.28),-.03em -.02em 0 rgba(212,42,47,.22)}
+.paren{display:inline-flex;align-items:center;vertical-align:middle;font-weight:400}
+.paren svg{width:.86em;height:.86em;margin:0 .02em;animation:balanca 4s ease-in-out infinite}
+.paren.b svg{animation-delay:-2s}
+.capa .rodape{position:absolute;bottom:16px;left:0;right:0;color:var(--fraco)}
+.adesivo{position:absolute;padding:8px 14px;border:2px solid var(--tinta);background:var(--papel);box-shadow:4px 4px 0 var(--tinta);font:800 14px 'Archivo',sans-serif;text-transform:uppercase}
+.ad1{top:22%;right:9%;transform:rotate(7deg);background:#f3d34a}
+.ad2{bottom:20%;left:8%;transform:rotate(-6deg);background:#fff}
+
+/* bio */
+.bio{max-width:920px;margin:0 auto;padding:10vh 24px 9vh;text-align:center;font:500 clamp(22px,2.8vw,34px)/1.38 'Archivo',sans-serif}
+.bio b{font-weight:800}
+.fita{display:inline-block;background:var(--esm);color:#fff;padding:0 .45em;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--tinta)}
+
+/* faixa */
+.faixa{overflow:hidden;background:var(--tinta);color:var(--papel);padding:14px 0;white-space:nowrap;transform:rotate(-1.2deg) scaleX(1.02)}
+.faixa div{display:inline-flex;gap:40px;animation:corre 40s linear infinite;padding-left:40px}
+.faixa span{font:400 26px 'VT323',monospace;display:inline-flex;gap:14px;align-items:center}
+.faixa span::before{content:'✦';color:var(--k)}
+
+/* projetos */
+.proj{padding:clamp(80px,10vw,140px) 0 0}
+.rot{padding:0 max(4vw,20px);margin-bottom:16px;color:var(--fraco)}
+.topo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.55fr) minmax(0,1fr);gap:18px 34px;align-items:start;padding:0 max(4vw,20px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tag{font:800 12px/1 'Archivo',sans-serif;text-transform:uppercase;padding:7px 11px;border:2px solid var(--tinta);background:var(--k);color:var(--tc,#fff)}
+.tag:nth-child(2){transform:rotate(-2deg)}.tag:nth-child(3){transform:rotate(1.5deg)}
+.proj h2{font:400 clamp(40px,6vw,82px)/.95 'Archivo Black',sans-serif;margin:0;letter-spacing:-.03em;text-wrap:balance}
+.meta{padding-top:56px;line-height:1.25}
+.meta b{display:block;font:800 13px 'Archivo',sans-serif;text-transform:uppercase}
+.desc{padding-top:52px;font-size:16.5px}
+
+/* galeria */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(4vw,20px) 16px;scrollbar-width:thin}
+.card{flex:0 0 auto;width:min(400px,78vw);height:min(500px,98vw);scroll-snap-align:start;position:relative;background:var(--cb,#fff);color:var(--ci,var(--tinta));border:2px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);overflow:hidden}
+.card:nth-child(even){transform:rotate(.8deg)}.card:nth-child(3n){transform:rotate(-.7deg)}
+.card.larga{width:min(620px,88vw)}
+.card.w16{width:min(888px,88vw);height:auto;aspect-ratio:16/9;background:var(--tinta)}
+.card video{width:100%;height:100%;object-fit:cover;display:block}
+.gal{align-items:center}
+.card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) contrast(1.05)}
+.card svg{width:100%;height:100%;display:block}
+.card .txt{padding:26px;height:100%;display:flex;flex-direction:column}
+.card .txt h4{font:400 27px/1.02 'Archivo Black',sans-serif;margin:0 0 14px;letter-spacing:-.02em}
+.card .txt p{margin:0 0 9px;font-size:15.5px;line-height:1.45}
+.card .grande{font:400 clamp(58px,8vw,92px)/.9 'Archivo Black',sans-serif;margin-top:auto;letter-spacing:-.04em}
+.card .leg{position:absolute;left:12px;bottom:12px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);padding:3px 9px}
+.ctrl{display:flex;gap:10px;padding:8px max(4vw,20px) 0}
+.ctrl button{width:46px;height:46px;border:2px solid var(--tinta);background:var(--papel);box-shadow:3px 3px 0 var(--tinta);font:800 18px 'Archivo',sans-serif;cursor:pointer;color:var(--tinta)}
+.ctrl button:active{transform:translate(3px,3px);box-shadow:none}
+
+/* caso completo */
+details.caso{margin:22px max(4vw,20px) 0;border-top:2px dashed var(--linha)}
+details.caso summary{list-style:none;cursor:pointer;padding:18px 0;font:800 15px 'Archivo',sans-serif;text-transform:uppercase;display:flex;gap:12px;align-items:center}
+details.caso summary::-webkit-details-marker{display:none}
+details.caso summary::before{content:'+';display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--tinta);background:var(--k);color:#fff;font-size:20px;box-shadow:2px 2px 0 var(--tinta)}
+details.caso[open] summary::before{content:'–'}
+.doc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;padding:4px 0 30px}
+.doc h5{margin:0 0 8px;color:var(--k)}
+.doc ul{margin:0;padding-left:18px}.doc li{margin-bottom:8px;font-size:15.5px}
+
+/* sobre */
+.sobre{padding:clamp(100px,12vw,170px) max(4vw,20px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto}
+.sobre h2{font:400 clamp(50px,7vw,96px)/.92 'Archivo Black',sans-serif;margin:0;letter-spacing:-.03em;text-transform:lowercase}
+.sobre .bloco{border-top:2px solid var(--tinta);padding-top:14px;margin-top:18px}
+.sobre h3{margin:0 0 4px}
+.sobre p{margin:0 0 10px}
+
+/* contato */
+.fim{text-align:center;padding:12vh 20px 130px}
+.fim h2{font:400 clamp(58px,12vw,168px)/.9 'Archivo Black',sans-serif;margin:0;letter-spacing:-.04em;text-transform:lowercase}
+.bt{display:inline-block;margin-top:30px;padding:14px 22px;border:2px solid var(--tinta);background:#f3d34a;box-shadow:5px 5px 0 var(--tinta);font:800 clamp(17px,2.4vw,24px) 'Archivo',sans-serif;text-decoration:none;word-break:break-all}
+.fim small{display:block;margin-top:18px;color:var(--fraco)}
+
+@keyframes balanca{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-.04em)}}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media(max-width:960px){.topo{grid-template-columns:minmax(0,1fr)}.meta,.desc{padding-top:0}.doc{grid-template-columns:minmax(0,1fr)}.sobre{grid-template-columns:minmax(0,1fr)}.adesivo{display:none}}
+@media(max-width:600px){.capa{min-height:80vh}.c3,.c4{display:none}.canto{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<a class="canto c1 marca" href="#topo" aria-label="Início">STX</a>
+<a class="canto c2" href="#projetos">projetos</a>
+<a class="canto c3" href="#sobre">sobre</a>
+<a class="canto c4" href="#contato">contato</a>
+
+<header class="capa" id="topo">
+  <span class="adesivo ad1">game designer</span>
+  <span class="adesivo ad2">aberto a vagas ✦ 2026</span>
+  <h1 class="reg">
+    eu crio <span class="paren">(<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="7" fill="#d42a2f" stroke="#15130f" stroke-width="3"/><g fill="#ece5d3"><circle cx="13" cy="13" r="3.4"/><circle cx="27" cy="27" r="3.4"/><circle cx="20" cy="20" r="3.4"/><circle cx="27" cy="13" r="3.4"/><circle cx="13" cy="27" r="3.4"/></g></svg>)</span> <span class="v">regras</span><br>
+    que <span class="c">dá vontade</span><br>
+    de <span class="e">jogar</span> <span class="paren b">(<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14h24a6 6 0 0 1 6 6v6a6 6 0 0 1-10 4l-3-3h-10l-3 3a6 6 0 0 1-10-4v-6a6 6 0 0 1 6-6z" fill="#2146c7" stroke="#15130f" stroke-width="3"/><path d="M12 19v6M9 22h6" stroke="#ece5d3" stroke-width="2.6" stroke-linecap="round"/><circle cx="27" cy="20" r="2.2" fill="#f3d34a"/><circle cx="31" cy="24" r="2.2" fill="#0e8a5c"/></svg>)</span> de novo
+  </h1>
+  <span class="rodape px">portfólio de game design ↓</span>
+</header>
+
+<section class="bio">
+  <span class="v">*</span> Sou <b>Adan</b>, o <b>STX</b>, game designer formado em <em>design gráfico</em>, com mais de 4 anos na área. Desenho <span class="c">progressão</span>, <span class="v">combate</span> e <span class="e">economia</span>, escrevo as regras pro time de dev e só fico satisfeito depois que o playtest prova que funciona. Gosto de coisa com <em>alma</em>, não de coisa genérica. Puxa uma <span class="fita">cadeira</span>!
+</section>
+
+<div class="faixa" aria-hidden="true"><div>
+  <span style="--k:#f3d34a">progressão</span><span style="--k:#e86b6f">pvp de arena</span><span style="--k:#6fd2a5">extração</span><span style="--k:#8aa6ff">assimétrico 1×4</span><span style="--k:#f3d34a">balanceamento</span><span style="--k:#e86b6f">playtest</span><span style="--k:#6fd2a5">design doc</span><span style="--k:#8aa6ff">ui no figma</span><span style="--k:#f3d34a">narrativa</span>
+  <span style="--k:#f3d34a">progressão</span><span style="--k:#e86b6f">pvp de arena</span><span style="--k:#6fd2a5">extração</span><span style="--k:#8aa6ff">assimétrico 1×4</span><span style="--k:#f3d34a">balanceamento</span><span style="--k:#e86b6f">playtest</span><span style="--k:#6fd2a5">design doc</span><span style="--k:#8aa6ff">ui no figma</span><span style="--k:#f3d34a">narrativa</span>
+</div></div>
+
+<div id="projetos"></div>
+
+<!-- ===== DOMINAÇÃO ===== -->
+<section class="proj" style="--k:var(--ver)">
+  <div class="rot px">projetos em destaque ✦ 01</div>
+  <div class="topo">
+    <div><div class="tags"><span class="tag" style="--k:var(--ver)">Combate</span><span class="tag" style="--k:#f3d34a;--tc:#15130f">Balanceamento</span><span class="tag" style="--k:var(--cob)">Playtest</span></div>
+      <h2>Arena de dobra competitiva</h2></div>
+    <div class="meta"><b>2026</b><span class="px">Elementa RP · PvP até 4×4</span></div>
+    <div class="desc">Um esporte de arena com dois modos, um estratégico por turnos e um de ação por zonas, com liga mensal de 8 times. O desafio era fazer vencer a habilidade e a estratégia, não o personagem mais forte.</div>
+  </div>
+  <div class="gal" tabindex="0" aria-label="Galeria da arena">
+    <div class="card w16"><video src="vid/arena.mp4" poster="vid/arena.jpg" autoplay muted loop playsinline preload="metadata" aria-label="gameplay · modo por zonas"></video><span class="leg px">gameplay · modo por zonas</span></div>
+    <div class="card" style="--cb:var(--ver)"><svg viewBox="0 0 400 500" role="img" aria-label="Ringue hexagonal com três zonas de cada lado">
+      <defs><clipPath id="hx"><polygon points="200,95 330,170 330,320 200,395 70,320 70,170"/></clipPath><marker id="ma" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15130f"/></marker></defs>
+      <g clip-path="url(#hx)"><rect width="200" height="500" fill="#f6b8b0"/><rect x="200" width="200" height="500" fill="#b9c8f7"/>
+      <g fill="none" stroke="#15130f" stroke-width="2" opacity=".5"><path d="M158 85 Q138 245 158 405"/><path d="M114 85 Q88 245 114 405"/><path d="M242 85 Q262 245 242 405"/><path d="M286 85 Q312 245 286 405"/></g></g>
+      <polygon points="200,95 330,170 330,320 200,395 70,320 70,170" fill="none" stroke="#15130f" stroke-width="4"/><line x1="200" y1="95" x2="200" y2="395" stroke="#15130f" stroke-width="4"/>
+      <circle cx="180" cy="205" r="10" fill="#15130f"/><circle cx="222" cy="290" r="10" fill="#fff" stroke="#15130f" stroke-width="3"/><path d="M238 290 L285 290" stroke="#15130f" stroke-width="4" marker-end="url(#ma)"/>
+      <text x="26" y="58" font-family="Archivo Black,Archivo" font-size="28" fill="#fff">O ringue</text>
+      <text x="26" y="452" font-family="Archivo" font-size="16" fill="#fff">Acertou: o rival recua uma zona.</text><text x="26" y="474" font-family="Archivo" font-size="16" fill="#fff">Saiu do hexágono: eliminado.</text></svg></div>
+    <div class="card"><div class="txt"><h4>O que cada teste mudou</h4>
+      <p><b>1.</b> Aparar estava fácil demais: ficou mais difícil, e os golpes ganharam regras próprias.</p>
+      <p><b>2.</b> O arremesso derrubava gente do mapa: empurrão menor e reset a cada rodada.</p>
+      <p><b>3.</b> Lutadores estáticos e menu confuso: guarda animada e uso pelo mouse.</p>
+      <p><b>4.</b> Ninguém acertava os desafios de reflexo no teclado: tudo passou pro mouse e pra barra de espaço.</p>
+      <div class="grande v">+5 testes</div></div></div>
+    <div class="card" style="--cb:var(--tinta);--ci:var(--papel)"><div class="txt"><h4 style="color:#f3d34a">O protótipo que eu joguei fora</h4><p>Testei uma versão com câmera de cima, estilo MOBA. A movimentação não funcionou com os poderes, então cortei e voltei pra terceira pessoa.</p><p>Saber cortar cedo economiza semanas do time.</p><div class="grande" style="color:#8aa6ff">cortado</div></div></div>
+    <div class="card larga"><img src="img/fogo.webp" alt="Arte do mundo do projeto, uma cidade industrial ao pôr do sol"><span class="leg px">arte do projeto</span></div>
+  </div>
+  <div class="ctrl"><button type="button" data-g="-1" aria-label="Anterior">←</button><button type="button" data-g="1" aria-label="Próximo">→</button></div>
+  <details class="caso"><summary>Ver caso completo</summary>
+    <div class="doc">
+      <div><h5 class="px">decisões</h5><ul><li>No modo competitivo o nível não pesa: vida e dano iguais pra todos.</li><li>No modo por zonas, cada jogador tem uma vida por zona; quando zera, fica vulnerável e o próximo golpe o empurra. Cada empurrão vale ponto.</li><li>Defesa e crítico são desafios de reflexo que acontecem antes do golpe acertar.</li></ul></div>
+      <div><h5 class="px">estrutura</h5><ul><li>Liga com 8 times, um campeonato por mês e mata-mata.</li><li>Antes de cada rodada a organização escolhe o modo, então os times treinam estratégia pros dois.</li><li>Lobby de jogo livre pra treinar com os amigos.</li></ul></div>
+      <div><h5 class="px">o que aprendi</h5><ul><li>O problema quase nunca é o número, é a clareza. Se o jogador não entende por que foi empurrado, a regra parece injusta, mesmo estando certa.</li></ul></div>
+    </div>
+    <p class="px" style="margin:0 0 24px"><a href="https://github.com/adanyans/adanyans.github.io/blob/main/docs/arena-competitiva.md">→ ler o design doc completo</a></p>
+  </details>
+</section>
+
+<!-- ===== PROGRESSÃO ===== -->
+<section class="proj" style="--k:var(--esm)">
+  <div class="rot px">02</div>
+  <div class="topo">
+    <div><div class="tags"><span class="tag" style="--k:var(--esm)">Progressão</span><span class="tag" style="--k:#f3d34a;--tc:#15130f">Economia</span><span class="tag" style="--k:var(--cob)">UI</span></div>
+      <h2>Árvore de habilidades</h2></div>
+    <div class="meta"><b>2026</b><span class="px">Elementa RP · 4 classes</span></div>
+    <div class="desc">Como fazer o jogador sentir que evolui por meses sem que os veteranos fiquem impossíveis de enfrentar: XP por estar ativo, missões com teto diário, builds que dá pra trocar à vontade e um sistema de vidas que dá peso ao risco.</div>
+  </div>
+  <div class="gal" tabindex="0" aria-label="Galeria da progressão">
+    <div class="card w16"><video src="vid/poderes.mp4" poster="vid/poderes.jpg" autoplay muted loop playsinline preload="metadata" aria-label="gameplay · poderes de água"></video><span class="leg px">gameplay · poderes de água</span></div>
+    <div class="card w16"><video src="vid/arvore.mp4" poster="vid/arvore.jpg" autoplay muted loop playsinline preload="metadata" aria-label="tela da árvore de habilidades"></video><span class="leg px">tela da árvore de habilidades</span></div>
+    <div class="card" style="--cb:var(--esm)"><svg viewBox="0 0 400 500" role="img" aria-label="Árvore radial com um básico no centro e três ramos">
+      <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"><circle cx="200" cy="262" r="60"/><circle cx="200" cy="262" r="110"/><circle cx="200" cy="262" r="160"/></g>
+      <g stroke="#15130f" stroke-width="4" fill="none"><path d="M200 262 V102"/><path d="M200 262 L339 342"/><path d="M200 262 L61 342"/></g>
+      <g fill="#f3d34a" stroke="#15130f" stroke-width="3"><circle cx="200" cy="202" r="10"/><circle cx="200" cy="152" r="12"/><circle cx="252" cy="292" r="10"/><circle cx="295" cy="317" r="12"/><circle cx="148" cy="292" r="10"/><circle cx="105" cy="317" r="12"/></g>
+      <g fill="#d42a2f" stroke="#15130f" stroke-width="3"><circle cx="200" cy="102" r="18"/><circle cx="339" cy="342" r="18"/><circle cx="61" cy="342" r="18"/></g>
+      <circle cx="200" cy="262" r="24" fill="#ece5d3" stroke="#15130f" stroke-width="3"/>
+      <text x="26" y="58" font-family="Archivo Black,Archivo" font-size="28" fill="#fff">A árvore</text>
+      <text x="26" y="452" font-family="Archivo" font-size="16" fill="#fff">Todo mundo começa pelo básico.</text><text x="26" y="474" font-family="Archivo" font-size="16" fill="#fff">O mais forte fica no fim do ramo.</text></svg></div>
+    <div class="card"><div class="txt"><h4>As regras</h4>
+      <p>O XP vem de estar ativo: trabalhar, usar poderes, fazer missões.</p>
+      <p>As missões têm teto diário de cerca de um terço de nível, pra quem joga muito não disparar na frente.</p>
+      <p>Aprimorar um poder reduz recarga e custo e aumenta o dano.</p>
+      <p>O último poder do ramo é o mais forte e tem a maior recarga.</p>
+      <div class="grande e">6 slots</div></div></div>
+    <div class="card" style="--cb:#f3d34a"><div class="txt"><h4>3 vidas</h4><p>Em roleplay perigoso, a morte permanente gasta uma vida em vez de apagar o personagem. Com zero vidas, ele fica bloqueado até a equipe revisar.</p><p>É tensão de verdade, sem frustração gratuita.</p><div class="grande v">risco</div></div></div>
+    <div class="card larga"><img src="img/terra.webp" alt="Arte do mundo do projeto, uma cidade muralhada entre montanhas"><span class="leg px">arte do projeto</span></div>
+  </div>
+  <div class="ctrl"><button type="button" data-g="-1" aria-label="Anterior">←</button><button type="button" data-g="1" aria-label="Próximo">→</button></div>
+  <details class="caso"><summary>Ver caso completo</summary>
+    <div class="doc">
+      <div><h5 class="px">builds</h5><ul><li>6 habilidades por página de build, com 1 página grátis e extras compradas.</li><li>Trocar de página é livre, então experimentar não pune ninguém. Resetar uma página custa moeda.</li></ul></div>
+      <div><h5 class="px">equilíbrio entre classes</h5><ul><li>Toda classe tem pelo menos um ataque em área, pra nenhuma ficar sem resposta contra grupos.</li><li>Poderes fracos ou repetidos foram trocados. Um anel de fogo que ficou igual a outra habilidade virou um escudo reativo.</li></ul></div>
+      <div><h5 class="px">decisão consciente</h5><ul><li>Deixei a progressão mais lenta de propósito. Num jogo de rotina, cada nível precisa durar o suficiente pra ter motivo de voltar amanhã.</li></ul></div>
+    </div>
+    <p class="px" style="margin:0 0 24px"><a href="https://github.com/adanyans/adanyans.github.io/blob/main/docs/progressao.md">→ ler o design doc completo</a></p>
+  </details>
+</section>
+
+<!-- ===== EXTRAÇÃO ===== -->
+<section class="proj" style="--k:var(--cob)">
+  <div class="rot px">03</div>
+  <div class="topo">
+    <div><div class="tags"><span class="tag" style="--k:var(--cob)">Game mode</span><span class="tag" style="--k:var(--esm)">Design doc</span><span class="tag" style="--k:var(--ver)">Risco e recompensa</span></div>
+      <h2>Modo de extração em trios</h2></div>
+    <div class="meta"><b>2026</b><span class="px">Elementa RP · PvPvE</span></div>
+    <div class="desc">Trios entram por um portal, juntam recursos, enfrentam inimigos e outros trios e decidem quando vale a pena sair. Escrevi a especificação inteira antes de ir pro código. O modo funciona em teste e está pausado enquanto eu ajusto o ritmo.</div>
+  </div>
+  <div class="gal" tabindex="0" aria-label="Galeria do modo de extração">
+    <div class="card" style="--cb:var(--cob)"><svg viewBox="0 0 400 500" role="img" aria-label="Ciclo da extração">
+      <defs><marker id="ms" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <g fill="none" stroke="#fff" stroke-width="3" marker-end="url(#ms)"><path d="M215 140 C300 145 330 190 330 225"/><path d="M330 275 C330 320 290 350 240 355"/><path d="M160 355 C110 350 70 320 70 275"/><path d="M70 225 C70 190 105 145 185 140"/></g>
+      <g font-family="Archivo" font-weight="800" font-size="16" text-anchor="middle">
+        <rect x="130" y="116" width="140" height="46" fill="#15130f"/><text x="200" y="145" fill="#ece5d3">Entrar no portal</text>
+        <rect x="262" y="226" width="136" height="46" fill="#ece5d3" stroke="#15130f" stroke-width="3"/><text x="330" y="255" fill="#15130f">Saquear</text>
+        <rect x="120" y="332" width="160" height="46" fill="#f3d34a" stroke="#15130f" stroke-width="3"/><text x="200" y="361" fill="#15130f">Extrair ou ficar?</text>
+        <rect x="2" y="226" width="136" height="46" fill="#ece5d3" stroke="#15130f" stroke-width="3"/><text x="70" y="255" fill="#15130f">Guardar</text></g>
+      <text x="26" y="58" font-family="Archivo Black,Archivo" font-size="28" fill="#fff">O ciclo</text>
+      <text x="26" y="452" font-family="Archivo" font-size="16" fill="#fff">Ficar mais = mais recompensa</text><text x="26" y="474" font-family="Archivo" font-size="16" fill="#fff">e mais chance de perder tudo.</text></svg></div>
+    <div class="card"><div class="txt"><h4>A especificação</h4>
+      <p><b>Janela:</b> portais abertos 2 h por noite, no máximo 2 incursões por dia.</p>
+      <p><b>Extração:</b> um ponto aleatório abre a cada 5 min e fica aberto 2 min; a contagem para se alguém atacar.</p>
+      <p><b>Inventário:</b> separado. Quem cai perde só o que pegou lá dentro.</p>
+      <p><b>PvP:</b> eliminar não dá pontos, mas libera o saque.</p>
+      <div class="grande c">2 min</div></div></div>
+    <div class="card larga"><img src="img/ruptura.webp" alt="Arte do mundo do projeto, uma cidade com os quatro elementos em volta"><span class="leg px">arte do projeto</span></div>
+  </div>
+  <div class="ctrl"><button type="button" data-g="-1" aria-label="Anterior">←</button><button type="button" data-g="1" aria-label="Próximo">→</button></div>
+  <details class="caso"><summary>Ver caso completo</summary>
+    <div class="doc">
+      <div><h5 class="px">regras do trio</h5><ul><li>Abatido e revive dentro do trio; se o trio inteiro cair, sai do modo.</li><li>Sem fogo amigo, e os inimigos param de atacar quem já foi abatido.</li><li>Morrer lá dentro não conta como morte normal no servidor.</li></ul></div>
+      <div><h5 class="px">placar</h5><ul><li>Pontos e XP individuais por inimigos, objetivos, chefes e extração.</li><li>Ranking mensal. A soma dos pontos dos membros move o ranking dos clãs.</li></ul></div>
+      <div><h5 class="px">por que pausei</h5><ul><li>Prefiro segurar um modo a lançar algo mais ou menos. O próximo passo é deixar o mapa mais cheio de coisas pra fazer e ajustar o ritmo da extração.</li></ul></div>
+    </div>
+    <p class="px" style="margin:0 0 24px"><a href="https://github.com/adanyans/adanyans.github.io/blob/main/docs/extracao-em-trios.md">→ ler o design doc completo</a></p>
+  </details>
+</section>
+
+<!-- ===== ASSIMÉTRICO ===== -->
+<section class="proj" style="--k:var(--tinta)">
+  <div class="rot px">04</div>
+  <div class="topo">
+    <div><div class="tags"><span class="tag" style="--k:var(--tinta)">Assimétrico</span><span class="tag" style="--k:var(--ver)">Terror</span><span class="tag" style="--k:#f3d34a;--tc:#15130f">Em produção</span></div>
+      <h2>Modo de terror 1 contra 4</h2></div>
+    <div class="meta"><b>2026</b><span class="px">Beverly Hills RP · inspirado em Dead by Daylight</span></div>
+    <div class="desc">Um modo assimétrico dentro de outra cidade de roleplay: um assassino caça os sobreviventes, que precisam consertar geradores pra escapar. O foco é cada assassino ter uma identidade própria desde o primeiro segundo.</div>
+  </div>
+  <div class="gal" tabindex="0" aria-label="Galeria do modo assimétrico">
+    <div class="card" style="--cb:var(--tinta);--ci:var(--papel)"><div class="txt"><h4 style="color:#e86b6f">Decisões</h4>
+      <p>Entrada por fila livre, sem precisar montar sala.</p>
+      <p>Cada assassino tem o poder dele desde o começo, sem desbloquear em etapas. Um deles se teleporta pra perto do gerador que está sendo consertado.</p>
+      <p>Telas próprias no clima do gênero, no lugar dos menus padrão.</p>
+      <div class="grande" style="color:#e86b6f">1×4</div></div></div>
+    <div class="card" style="--cb:#f3d34a"><div class="txt"><h4>Pensado pra testar sozinho</h4><p>O modo roda com um jogador só, pra eu testar o ritmo e o mapa sem depender de juntar gente. Mapa de teste: o campo de golfe da cidade, com os geradores espalhados.</p><div class="grande">solo</div></div></div>
+  </div>
+  <div class="ctrl"><button type="button" data-g="-1" aria-label="Anterior">←</button><button type="button" data-g="1" aria-label="Próximo">→</button></div>
+  <p class="px" style="margin:20px max(4vw,20px) 0"><a href="https://github.com/adanyans/adanyans.github.io/blob/main/docs/modo-1x4.md">→ ler o design doc completo</a></p>
+</section>
+
+<!-- ===== INTERFACES E MUNDO ===== -->
+<section class="proj" style="--k:var(--ver)">
+  <div class="rot px">05</div>
+  <div class="topo">
+    <div><div class="tags"><span class="tag" style="--k:var(--cob)">UI / UX</span><span class="tag" style="--k:var(--esm)">Comunidade</span><span class="tag" style="--k:var(--ver)">Narrativa</span></div>
+      <h2>Interfaces, sites e mundos</h2></div>
+    <div class="meta"><b>2026</b><span class="px">Elementa RP · Bloodlines RP</span></div>
+    <div class="desc">Venho do design visual, então desenho as telas dos meus sistemas no Figma: HUD, seleção de personagem, árvore de habilidades. Também criei sites de regras, uma allowlist com correção automática e a lore de um servidor inteiro.</div>
+  </div>
+  <div class="gal" tabindex="0" aria-label="Galeria de interfaces e mundos">
+    <div class="card w16"><video src="vid/chegada.mp4" poster="vid/chegada.jpg" autoplay muted loop playsinline preload="metadata" aria-label="fluxo: seleção de personagem → chegada na cidade"></video><span class="leg px">fluxo: seleção de personagem → chegada na cidade</span></div>
+    <div class="card w16"><video src="vid/menu.mp4" poster="vid/menu.jpg" autoplay muted loop playsinline preload="metadata" aria-label="menu de pausa e mapa da cidade"></video><span class="leg px">menu de pausa e mapa da cidade</span></div>
+    <div class="card w16"><img src="img/hud-bloodlines.webp" alt="HUD desenhada para o Bloodlines, com selo da linhagem, fases da lua e atalhos em losango"><span class="leg px">hud · bloodlines</span></div>
+    <div class="card w16"><img src="img/linhagem.webp" alt="Tela de seleção de linhagem do Bloodlines, com cartas verticais e prévia em vídeo da habilidade"><span class="leg px">seleção de linhagem · bloodlines</span></div>
+    <div class="card"><img src="img/ficha.webp" alt="Ficha de allowlist no Discord, com a nota das perguntas e os botões de avaliação" style="object-position:top"><span class="leg px">allowlist com correção automática</span></div>
+    <div class="card" style="--cb:var(--tinta);--ci:var(--papel)"><div class="txt"><h4 style="color:#e86b6f">Bloodlines RP</h4><p>Cidade sobrenatural com linhagens: vampiros, bruxas, lobisomens e outras. Desenhei a HUD e a tela de seleção de linhagem, e codei do zero o site de regras em HTML, CSS e JS.</p><p>Visual gótico, com serifa elegante e uma leve distorção de VHS.</p><div class="grande" style="color:#e86b6f">do zero</div></div></div>
+    <div class="card" style="--cb:var(--cob);--ci:#fff"><div class="txt"><h4>Lore como sistema</h4><p>Escrevi a lore da Elementa: cem anos depois de Korra, a dobra virou tecnologia e cada nação ganhou um papel na sociedade.</p><p>A lore orienta o design: cada classe tem seu lugar na cidade, e um clima que muda a força de cada uma está planejado.</p><div class="grande">livro I</div></div></div>
+    <div class="card larga"><img src="img/agua.webp" alt="Arte do mundo do projeto, uma cidade entre geleiras"><span class="leg px">arte do projeto</span></div>
+    <div class="card larga"><img src="img/ar.webp" alt="Arte do mundo do projeto, templos flutuantes entre as nuvens"><span class="leg px">arte do projeto</span></div>
+  </div>
+  <div class="ctrl"><button type="button" data-g="-1" aria-label="Anterior">←</button><button type="button" data-g="1" aria-label="Próximo">→</button></div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="sobre" id="sobre">
+  <div><h2>como eu <span class="v">tra</span><span class="c">ba</span><span class="e">lho</span></h2></div>
+  <div>
+    <p>Começo pelo loop: o que o jogador faz, por que volta e o que pode dar errado. Depois escrevo a regra com números, testo com jogador de verdade e mudo o que não funciona. Sou formado em design gráfico e tenho mais de 4 anos de experiência em agências e equipes de marketing, então penso em clareza, interface e identidade desde o primeiro rascunho.</p>
+    <div class="bloco"><h3 class="px v">meu papel nos projetos</h3><p>Concepção e regras dos sistemas, balanceamento, direção de game feel nos playtests, interfaces no Figma, direção de arte e narrativa.</p></div>
+    <div class="bloco"><h3 class="px c">ferramentas e equipe</h3><p>Photoshop, Illustrator, InDesign, Figma, Blender, Catalyst (partículas), FiveM com Lua, HTML, CSS e JS. Nos projetos de FiveM, o código é implementado com apoio de IA, sob a minha direção e com os meus testes. As animações dos poderes da Elementa são do animador Nolis.</p></div>
+    <div class="bloco"><h3 class="px e">pra onde eu vou</h3><p>Os gêneros que eu já desenhei, como arena PvP, extração, assimétrico e progressão de RPG, estão entre os mais jogados em plataformas como o Roblox. O processo que eu levo funciona em qualquer motor.</p></div>
+  </div>
+</section>
+
+<section class="fim" id="contato">
+  <h2><span class="v">bora</span> <span class="c">criar</span> <span class="e">junto</span>?</h2>
+  <a class="bt" href="mailto:adanyan1906@gmail.com">adanyan1906@gmail.com</a>
+  <small class="px">os design docs completos estão no <a href="https://github.com/adanyans/adanyans.github.io/tree/main/docs">github</a></small>
+</section>
+
+<script>
+{
+  document.querySelectorAll('.ctrl').forEach(function (c) {
+    var gal = c.previousElementSibling;
+    c.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      gal.scrollBy({ left: Number(b.dataset.g) * Math.min(440, gal.clientWidth * .8), behavior: 'smooth' });
+    });
+  });
+  document.querySelectorAll('.gal').forEach(function (g) {
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); g.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 440, behavior: 'smooth' }); }
+    });
+  });
+}
+</script>
+</body>
+</html>
